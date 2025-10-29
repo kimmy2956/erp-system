@@ -162,6 +162,10 @@ export default function Home() {
       <footer className="border-t bg-white/80 backdrop-blur-sm mt-20">
         <div className="container mx-auto px-4 py-8 text-center text-gray-600">
           <p>&copy; 2025 {APP_TITLE}. สร้างด้วย Manus Platform</p>
+          <div className="mt-4 text-sm space-y-1">
+            <p className="font-semibold text-gray-700">พัฒนาโดย ธันยรัศมิ์ ประภาจิรสกุล</p>
+            <p className="text-gray-500">ฝ่ายขาย บริษัท บางกอกเพรสพาร์ส จำกัด สาขาที่ 1</p>
+          </div>
         </div>
       </footer>
     </div>
