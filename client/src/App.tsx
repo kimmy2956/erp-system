@@ -19,6 +19,7 @@ import ProductionDetail from "./pages/ProductionDetail";
 import Deliveries from "./pages/Deliveries";
 import DeliveryDetail from "./pages/DeliveryDetail";
 import EmployeeManagement from "./pages/EmployeeManagement";
+import CreateOrder from "./pages/CreateOrder";
 
 function Router() {
   return (
@@ -100,6 +101,13 @@ function Router() {
       <Route path={"/employees"}>
         <DashboardLayout>
           <EmployeeManagement />
+        </DashboardLayout>
+      </Route>
+      
+      {/* Create Order */}
+      <Route path={"/orders/create"}>
+        <DashboardLayout>
+          <CreateOrder />
         </DashboardLayout>
       </Route>
       

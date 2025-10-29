@@ -162,7 +162,13 @@ export const appRouter = router({
           subtotal: z.string(),
         })),
       }))
-      .mutation(async ({ input }) => {
+      .mutation(async ({ input, ctx }) => {
+        // ตรวจสอบสิทธิ์: เฉพาะ Admin หรือ Sales ที่มี canCreateOrder
+        const canCreate = ctx.user?.role === 'admin' || (ctx.user?.role === 'sales' && (ctx.user as any)?.canCreateOrder);
+        if (!canCreate) {
+          throw new Error('Unauthorized: Only admin or authorized sales can create orders');
+        }
+        
         const { items, ...orderData } = input;
         
         // Create order

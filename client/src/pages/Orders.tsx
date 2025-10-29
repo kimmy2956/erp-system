@@ -40,7 +40,7 @@ export default function Orders() {
       <div className="flex justify-between items-center">
         <h1 className="text-3xl font-bold">จัดการออร์เดอร์</h1>
         {canCreateOrder ? (
-          <Button onClick={() => toast.info("ฟีเจอร์กำลังพัฒนา")}>
+          <Button onClick={() => setLocation('/orders/create')}>
             <Plus className="h-4 w-4 mr-2" /> สร้างออร์เดอร์
           </Button>
         ) : (
