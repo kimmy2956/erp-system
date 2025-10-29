@@ -133,3 +133,10 @@
 - [x] อัปเดตหน้า Orders - เพิ่มปุ่มสร้างออร์เดอร์ที่ใช้งานได้
 - [ ] อัปเดตหน้า OrderDetail - แสดงรายละเอียดและปุ่มแก้ไข/ลบ
 - [x] ทดสอบสิทธิ์การสร้างออร์เดอร์ตามบทบาท
+
+
+## Bug Fix - Employee Management (Bug Report)
+
+- [x] แก้ไขหน้า Employee Management - เพิ่มฟีเจอร์แก้ไขข้อมูลพนักงาน
+- [x] เพิ่ม Modal/Dialog สำหรับแก้ไขข้อมูล (role, department, canCreateOrder, canViewAllData, isActive)
+- [x] ทดสอบการแก้ไขข้อมูลพนักงาน

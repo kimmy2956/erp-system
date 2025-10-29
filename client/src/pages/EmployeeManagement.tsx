@@ -2,16 +2,24 @@ import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { toast } from "sonner";
 import { useState } from "react";
-import { Edit2, Trash2, Plus } from "lucide-react";
+import { Edit2, Trash2, Plus, X } from "lucide-react";
 
 export default function EmployeeManagement() {
   const { user } = useAuth();
   const [selectedDepartment, setSelectedDepartment] = useState<string>("all");
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editData, setEditData] = useState<any>({});
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
 
   // ตรวจสอบสิทธิ์ Admin
   if (user?.role !== "admin") {
@@ -27,6 +35,7 @@ export default function EmployeeManagement() {
     onSuccess: () => {
       toast.success("อัปเดตข้อมูลพนักงานสำเร็จ");
       setEditingId(null);
+      setIsEditDialogOpen(false);
       refetch();
     },
     onError: (error) => {
@@ -70,6 +79,25 @@ export default function EmployeeManagement() {
     );
   };
 
+  const handleOpenEditDialog = (employee: any) => {
+    setEditingId(employee.id);
+    setEditData({ ...employee });
+    setIsEditDialogOpen(true);
+  };
+
+  const handleSaveEdit = () => {
+    if (!editingId) return;
+
+    updateUserMutation.mutate({
+      id: editingId,
+      role: editData.role,
+      department: editData.department,
+      canCreateOrder: editData.canCreateOrder,
+      canViewAllData: editData.canViewAllData,
+      isActive: editData.isActive,
+    });
+  };
+
   if (isLoading) return <div className="text-center py-12">กำลังโหลด...</div>;
 
   return (
@@ -81,7 +109,7 @@ export default function EmployeeManagement() {
         </Button>
       </div>
 
-      <div className="flex gap-2">
+      <div className="flex gap-2 flex-wrap">
         <Button 
           variant={selectedDepartment === "all" ? "default" : "outline"}
           onClick={() => setSelectedDepartment("all")}
@@ -146,10 +174,7 @@ export default function EmployeeManagement() {
                 <Button 
                   size="sm" 
                   variant="outline"
-                  onClick={() => {
-                    setEditingId(employee.id);
-                    setEditData(employee);
-                  }}
+                  onClick={() => handleOpenEditDialog(employee)}
                 >
                   <Edit2 className="h-4 w-4 mr-1" /> แก้ไข
                 </Button>
@@ -177,6 +202,111 @@ export default function EmployeeManagement() {
           </CardContent>
         </Card>
       )}
+
+      {/* Edit Dialog */}
+      <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>แก้ไขข้อมูลพนักงาน</DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium mb-1">ชื่อ</label>
+              <Input
+                value={editData.name || ""}
+                disabled
+                className="bg-gray-100"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium mb-1">อีเมล</label>
+              <Input
+                value={editData.email || ""}
+                disabled
+                className="bg-gray-100"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium mb-1">บทบาท</label>
+              <select
+                value={editData.role || "user"}
+                onChange={(e) => setEditData({ ...editData, role: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md"
+              >
+                <option value="user">ผู้ใช้ทั่วไป</option>
+                <option value="sales">ฝ่ายขาย</option>
+                <option value="production">ฝ่ายผลิต</option>
+                <option value="delivery">ฝ่ายจัดส่ง</option>
+                <option value="admin">แอดมิน</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium mb-1">ฝ่าย</label>
+              <select
+                value={editData.department || ""}
+                onChange={(e) => setEditData({ ...editData, department: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md"
+              >
+                <option value="">-- เลือกฝ่าย --</option>
+                <option value="sales">ฝ่ายขาย</option>
+                <option value="production">ฝ่ายผลิต</option>
+                <option value="delivery">ฝ่ายจัดส่ง</option>
+              </select>
+            </div>
+
+            <div className="space-y-2">
+              <label className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={editData.canCreateOrder || false}
+                  onChange={(e) => setEditData({ ...editData, canCreateOrder: e.target.checked })}
+                  className="w-4 h-4"
+                />
+                <span className="text-sm">สิทธิ์สร้างออร์เดอร์</span>
+              </label>
+
+              <label className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={editData.canViewAllData || false}
+                  onChange={(e) => setEditData({ ...editData, canViewAllData: e.target.checked })}
+                  className="w-4 h-4"
+                />
+                <span className="text-sm">สิทธิ์ดูข้อมูลทั้งหมด</span>
+              </label>
+
+              <label className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={editData.isActive !== false}
+                  onChange={(e) => setEditData({ ...editData, isActive: e.target.checked })}
+                  className="w-4 h-4"
+                />
+                <span className="text-sm">ใช้งาน</span>
+              </label>
+            </div>
+          </div>
+
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => setIsEditDialogOpen(false)}
+            >
+              ยกเลิก
+            </Button>
+            <Button
+              onClick={handleSaveEdit}
+              disabled={updateUserMutation.isPending}
+            >
+              {updateUserMutation.isPending ? "กำลังบันทึก..." : "บันทึก"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
