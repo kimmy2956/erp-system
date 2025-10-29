@@ -18,6 +18,7 @@ import Production from "./pages/Production";
 import ProductionDetail from "./pages/ProductionDetail";
 import Deliveries from "./pages/Deliveries";
 import DeliveryDetail from "./pages/DeliveryDetail";
+import EmployeeManagement from "./pages/EmployeeManagement";
 
 function Router() {
   return (
@@ -93,6 +94,13 @@ function Router() {
             <DeliveryDetail deliveryId={parseInt(params.id)} />
           </DashboardLayout>
         )}
+      </Route>
+      
+      {/* Admin Module */}
+      <Route path={"/employees"}>
+        <DashboardLayout>
+          <EmployeeManagement />
+        </DashboardLayout>
       </Route>
       
       {/* 404 */}

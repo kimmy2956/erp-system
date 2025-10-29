@@ -569,6 +569,61 @@ export const appRouter = router({
       };
     }),
   }),
+
+  // ========== Admin Management ==========
+  admin: router({
+    checkAdmin: protectedProcedure.query(({ ctx }) => {
+      return ctx.user?.role === 'admin';
+    }),
+
+    getAllUsers: protectedProcedure.query(async ({ ctx }) => {
+      if (ctx.user?.role !== 'admin') {
+        throw new Error('Unauthorized: Only admins can view all users');
+      }
+      return await db.getAllUsers();
+    }),
+
+    getUsersByDepartment: protectedProcedure
+      .input(z.object({ department: z.string() }))
+      .query(async ({ input, ctx }) => {
+        if (ctx.user?.role !== 'admin') {
+          throw new Error('Unauthorized: Only admins can view users by department');
+        }
+        return await db.getUsersByDepartment(input.department);
+      }),
+
+    updateUser: protectedProcedure
+      .input(z.object({
+        id: z.number(),
+        name: z.string().optional(),
+        email: z.string().email().optional(),
+        role: z.enum(['admin', 'sales', 'production', 'delivery', 'user']).optional(),
+        department: z.enum(['admin', 'sales', 'production', 'delivery']).optional(),
+        canCreateOrder: z.boolean().optional(),
+        canEditOrder: z.boolean().optional(),
+        canDeleteOrder: z.boolean().optional(),
+        canViewAllData: z.boolean().optional(),
+        isActive: z.boolean().optional(),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        if (ctx.user?.role !== 'admin') {
+          throw new Error('Unauthorized: Only admins can update users');
+        }
+        const { id, ...data } = input;
+        await db.updateUser(id, data);
+        return { success: true };
+      }),
+
+    deleteUser: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input, ctx }) => {
+        if (ctx.user?.role !== 'admin') {
+          throw new Error('Unauthorized: Only admins can delete users');
+        }
+        await db.deleteUser(input.id);
+        return { success: true };
+      }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;

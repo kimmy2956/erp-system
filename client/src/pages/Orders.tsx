@@ -4,10 +4,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plus } from "lucide-react";
 import { useLocation } from "wouter";
 import { toast } from "sonner";
+import { useAuth } from "@/_core/hooks/useAuth";
 
 export default function Orders() {
   const [, setLocation] = useLocation();
+  const { user } = useAuth();
   const { data: orders, isLoading } = trpc.orders.list.useQuery();
+  
+  const canCreateOrder = user?.role === 'admin' || (user?.role === 'sales' && (user as any)?.canCreateOrder);
 
   if (isLoading) return <div className="text-center py-12">กำลังโหลด...</div>;
 
@@ -35,9 +39,13 @@ export default function Orders() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <h1 className="text-3xl font-bold">จัดการออร์เดอร์</h1>
-        <Button onClick={() => toast.info("ฟีเจอร์กำลังพัฒนา")}>
-          <Plus className="h-4 w-4 mr-2" /> สร้างออร์เดอร์
-        </Button>
+        {canCreateOrder ? (
+          <Button onClick={() => toast.info("ฟีเจอร์กำลังพัฒนา")}>
+            <Plus className="h-4 w-4 mr-2" /> สร้างออร์เดอร์
+          </Button>
+        ) : (
+          <div className="text-sm text-red-600 font-medium">ไม่มีสิทธิ์สร้างออร์เดอร์</div>
+        )}
       </div>
 
       <div className="space-y-4">

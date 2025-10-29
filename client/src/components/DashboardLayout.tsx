@@ -28,8 +28,14 @@ import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
 import { Button } from "./ui/button";
 
 const menuItems = [
-  { icon: LayoutDashboard, label: "Page 1", path: "/" },
-  { icon: Users, label: "Page 2", path: "/some-path" },
+  { icon: LayoutDashboard, label: "Dashboard", path: "/dashboard" },
+  { icon: Users, label: "ลูกค้า", path: "/customers" },
+  { icon: Users, label: "สินค้า", path: "/products" },
+  { icon: Users, label: "ออร์เดอร์", path: "/orders" },
+  { icon: Users, label: "วัตถุดิบ", path: "/materials" },
+  { icon: Users, label: "การผลิต", path: "/production" },
+  { icon: Users, label: "การจัดส่ง", path: "/deliveries" },
+  { icon: Users, label: "จัดการพนักงาน", path: "/employees" },
 ];
 
 const SIDEBAR_WIDTH_KEY = "sidebar-width";

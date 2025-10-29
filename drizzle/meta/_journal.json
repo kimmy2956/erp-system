@@ -15,6 +15,13 @@
       "when": 1761759927500,
       "tag": "0001_low_dazzler",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1761761731382,
+      "tag": "0002_magenta_electro",
+      "breakpoints": true
     }
   ]
 }

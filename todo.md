@@ -100,3 +100,25 @@
 ## การอัปเดตล่าสุด
 
 - [x] เพิ่มข้อมูลผู้พัฒนาระบบใน Footer (ธันยรัศมิ์ ประภาจิรสกุล - ฝ่ายขาย บริษัท บางกอกเพรสพาร์ส จำกัด สาขาที่ 1)
+
+
+## การแก้ไขใหม่ (New Requests)
+
+- [ ] สร้างระบบจัดการพนักงาน (Employee Management) - Admin Only
+- [ ] เพิ่มสิทธิ์การเข้าถึงข้อมูลตามฝ่าย (Role-based Access Control)
+- [ ] ปิดการสร้างออร์เดอร์สำหรับฝ่ายขาย (Disable Order Creation for Sales)
+- [ ] ตั้งค่าผู้ใช้ 4 คน:
+  - boxshoesshopping@gmail.com - สิทธิ์แอดมิน
+  - Thanyarat.phapa@gmail.com - ฝ่ายขาย
+  - Kirintara369@gmail.com - ฝ่ายผลิต
+  - studiodekwat@gmail.com - ฝ่ายจัดส่ง
+
+
+## ความคืบหน้าการแก้ไข (Updated)
+
+- [x] อัปเดต Database Schema - เพิ่มฟิลด์ department, permissions, isActive
+- [x] สร้าง Admin API endpoints - getAllUsers, getUsersByDepartment, updateUser, deleteUser
+- [x] เพิ่มการตรวจสอบสิทธิ์ในหน้า Orders - ปิดการสร้างออร์เดอร์สำหรับฝ่ายขาย
+- [x] สร้างหน้า Employee Management (Admin Only)
+- [x] อัปเดต Sidebar menu - แสดงทุกโมดูล
+- [x] ตั้งค่าผู้ใช้ 4 คนตามอีเมลที่ภาคต่างกัน
